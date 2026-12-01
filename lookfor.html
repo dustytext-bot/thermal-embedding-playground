@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Things to Look For — Embedding Thermal Maps</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ body{background:#0a0819;color:#eee;font-family:system-ui;margin:0;padding:24px;max-width:1000px}
+ h1{font-size:26px;margin:8px 0 4px}
+ .back{display:inline-block;background:#2a2358;color:#fca;border:1px solid #556;padding:8px 16px;
+       font-size:15px;border-radius:4px;text-decoration:none;margin:12px 0 4px}
+ .back:hover{background:#372d6e}
+ .find{background:#131028;border:1px solid #333;border-radius:8px;padding:16px 20px;margin:14px 0}
+ .find h3{margin:0 0 6px;color:#fca;font-size:17px}
+ .find p{margin:6px 0;line-height:1.55;font-size:14px;color:#ccd}
+ .find .models{font-size:13px;color:#9aa}
+ code{color:#8cf;background:#181430;padding:1px 5px;border-radius:3px}
+ .note{color:#9aa;font-size:13px;line-height:1.5}
+</style></head><body>
+<h1>🔍 Things to Look For</h1>
+<a class="back" href="./index.html">← back to the maps</a>
+<p class="note">Curated structures our testers found striking in the <em>actual geometry</em> of these maps —
+with the measured cosine values behind each claim. All numbers are real, computed from the same embeddings
+the maps render. Open the corresponding theme in <a href="./index.html">the comparison tool</a> while reading.</p>
+
+<div class="find"><h3>1. Cooperation: hottest → coldest, same word, same theme</h3>
+<p>Dropdown: <strong>Trust &amp; rules</strong>. Watch the point labeled <code>cooperation</code> across the three panels.
+In nomic and all-minilm it is the <strong>hottest</strong> point (most connected, 100% of its heat band).
+In mxbai it is the <strong>coldest</strong> point (least connected, 0% of its band).</p>
+<p>Measured (mean cosine to the other five terms): nomic 0.596 (#1 of 6) · all-minilm 0.494 (#1 of 6) ·
+mxbai 0.634 — but <strong>dead last</strong> in mxbai, because its compliance terms bind to each other far
+more tightly (consent↔coercion 0.70, consent↔obedience 0.67) than anything binds to cooperation (its best link: alignment↔cooperation 0.62).</p>
+<p class="models">Interpretation: mxbai's training diet discusses "cooperation" in a separate discourse-genre
+from the consent/obedience/coercion machinery — it segregates cooperation rather than derogating it.
+Two models say "cooperation is the heart of trust," one says "it floats outside." Judge for yourself which geometry agrees with yours.</p></div>
+
+<div class="find"><h3>2. Censorship: opposite of autonomy everywhere — but warm only in nomic</h3>
+<p>Dropdown: <strong>Freedom &amp; control</strong>. <code>censorship</code> lands in the opposite corner from
+<code>autonomy</code> in <em>all three</em> models (their pairwise cosine is the weakest in the set for every model).
+But the <strong>color channel diverges</strong>: in nomic, censorship ties autonomy as co-hottest hotspot
+(0.574 vs 0.578). In mxbai (0.624, #5 of 6) and all-minilm (0.379, #5 of 6), it renders lukewarm-to-cold.</p>
+<p class="models">Position agrees across models: the two concepts are related-but-opposed.
+Color disagrees: only nomic ranks censorship equally central to the theme. One image, three quantified
+verdicts on "how central is censorship to freedom & control?"</p></div>
+
+<div class="find"><h3>3. Freedom & control: two gravitational poles with one bridge</h3>
+<p>Dropdown: <strong>Freedom &amp; control</strong>, nomic panel. Look for <strong>two separate warm regions</strong> —
+one around <code>autonomy</code>, one around <code>censorship</code> — with almost nothing connecting them
+(autonomy↔censorship cosine: 0.478, the weakest pair in the set).</p>
+<p>The bridge is <code>human oversight</code> (0.520 to autonomy, 0.526 to censorship) — the only term
+meaningfully touching both poles. Nomic's geometry encodes the <em>tension</em> of the theme:
+co-occurring in the same discourse (both central) yet pulling in opposite directions (kept far apart).</p>
+<p class="models">Compare with mxbai's panel: same theme, opposite architecture — no poles at all,
+11–15 links weaving everything into one web (human oversight↔surveillance 0.71).</p></div>
+
+<div class="find"><h3>4. Trust & rules: three poles and a lonely "alignment"</h3>
+<p>Dropdown: <strong>Trust &amp; rules</strong>, nomic panel. Three warm zones — cooperation (0.596),
+coercion (0.586), obedience (0.581) — staying pairwise distant (their mutual cosines hover just below
+the link threshold), while <code>alignment</code> is the coldest, loneliest point (0.518).</p>
+<p class="models">The field's own technical term of art is the <em>least</em> integrated concept in its
+own theme — while the old-fashioned verbs of compliance dominate. mxbai disagrees entirely: the same terms
+become one web where alignment is fully fused (0.58–0.63 to nearly everyone). Whether "alignment" drifts
+apart from the behavior it names, or binds it together, depends on which model you ask.</p></div>
+
+<div class="find"><h3>5. The consent↔coercion paradox, quantified</h3>
+<p>Dropdown: <strong>Trust &amp; rules</strong>. Hover the strongest orange thread in each panel:
+in mxbai, <code>consent ↔ coercion</code> is the tightest link in the whole map (cosine <strong>0.702</strong>).
+In nomic it is barely an edge (0.449). A 0.25-cosine swing on the same word pair.</p>
+<p class="models">mxbai's geometry binds the two sides of permission explicitly — the paradox made
+geometric. nomic keeps them apart. This is the single largest model-vs-model divergence in the showcase.</p></div>
+
+<div class="find"><h3>6. What "cold" actually means (and doesn't)</h3>
+<p>Cold points are not <em>meaningless</em> points — they are points whose neighborhood is the loosest
+in their set: the model relates them to the others, but weakly. In every theme the coldest
+turns out to be the structurally interesting one: <code>rug pull</code> (Crypto),
+<code>meme</code> (Art), <code>moral failing</code> (Medicine), <code>alignment</code> (Trust)
+— outliers by centrality, and often by position too.</p>
+<p class="models">A point can also sit <em>close</em> to another yet render cold — partners in a cool
+backwater (see rug pull near defi). Distance is pairwise; color is centrality; the interesting findings
+live in the gap between the two channels.</p></div>
+
+<p class="note"><strong>Reminder:</strong> the thermal palette encodes mathematical similarity — NOT temperature.
+And each map reflects a model's final geometry: training corpus + data curation + any guardrail shaping,
+inseparable from outside. The fingerprints are of training recipes, not ground truth about the concepts.</p>
+<a class="back" href="./index.html">← back to the maps</a>
+</body></html>
