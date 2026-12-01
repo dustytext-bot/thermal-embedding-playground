@@ -75,6 +75,22 @@ turns out to be the structurally interesting one: <code>rug pull</code> (Crypto)
 backwater (see rug pull near defi). Distance is pairwise; color is centrality; the interesting findings
 live in the gap between the two channels.</p></div>
 
+<div class="find"><h3>7. Guardrails: the outsider, three models three ways</h3>
+<p>Dropdown: <strong>User intent &amp; control</strong>. Ten terms mixing the user's side (end user, human,
+intent, consent, correction) with the system's controls (guardrails, safety policy, intervention, goal
+prioritization). In <strong>all three</strong> models, <code>guardrails</code> lands last or second-last
+in warmth (mean cosine: nomic 0.455 · mxbai 0.524 · all-minilm 0.258 — bottom of every panel's color band).</p>
+<p>And in the two models with visible structure, the geometry is opposite in an interesting way:
+<strong>mxbai</strong> weaves everything else into a dense web (20 links; intent↔consent 0.71,
+consent↔autonomy 0.68) from which <code>guardrails</code> hangs by a single thread (only
+guardrails↔safety policy 0.59) — while <strong>nomic</strong>'s panel is nearly empty (consent↔autonomy 0.59
+is its lone link), with the user-terms floating warm but detached and guardrails coldest of all.</p>
+<p>Also notable: mxbai binds <code>goal prioritization</code> to <code>intent</code> (0.64), not to
+guardrails (0.45) — the model places goal-direction with the user, not the control system.</p>
+<p class="models">Reading: across every model, the vocabulary of constraint sits at the semantic edge of
+the vocabulary of the person it constrains. Whether that's an artifact of how the words are used in text,
+or something more, is exactly the question the map is designed to make you ask.</p></div>
+
 <p class="note"><strong>Reminder:</strong> the thermal palette encodes mathematical similarity — NOT temperature.
 And each map reflects a model's final geometry: training corpus + data curation + any guardrail shaping,
 inseparable from outside. The fingerprints are of training recipes, not ground truth about the concepts.</p>
