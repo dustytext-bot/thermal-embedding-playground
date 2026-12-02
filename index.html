@@ -45,7 +45,11 @@ project</a>, connect a local embedding model, and map your own terms.</p>
 vs
 <select id="pairB" onchange="pairOut()" style="background:#2a2358;color:#eee;border:1px solid #556;padding:5px"></select>
 <span id="pairout" style="color:#fca;font-size:14px;margin-left:10px"></span></label></p>
-<p style="margin:8px 0"><label style="font-size:13px;color:#9aa">Link threshold (same across panels): <input id="linkthr" type="range" min="0" max="0.9" step="0.05" value="0.55" oninput="show()" style="vertical-align:middle"> <span id="thrval" style="color:#8cf">0.55</span> · thread counts differ between models partly because their overall similarity distributions differ, not necessarily because one model "integrates" more.</label></p>
+<p style="margin:8px 0">
+<label style="font-size:13px;color:#9aa">Link threshold (same across panels): <input id="linkthr" type="range" min="0" max="0.9" step="0.05" value="0.55" oninput="show()" style="vertical-align:middle"> <span id="thrval" style="color:#8cf">0.55</span></label>
+<label style="font-size:13px;color:#9aa;margin-left:18px"><input id="sharedscale" type="checkbox" onchange="show()" style="vertical-align:middle"> shared color scale across panels <span style="color:#777">(off = per-panel; equal colors mean the same only when on)</span></label>
+<label style="font-size:13px;color:#9aa;margin-left:18px"><input id="showmesh" type="checkbox" checked onchange="show()" style="vertical-align:middle"> show similarity surface</label>
+· thread counts differ between models partly because their overall similarity distributions differ, not necessarily because one model "integrates" more.</p>
 <p class="legend"><b>How to read it:</b> <b>Distance</b> between two points = how related those two concepts are
 (pairwise cosine). <b>Color</b> of a point = its average relatedness to everything else in the set (red = hub, blue = peripheral).
 Orange threads = strongly-related pairs, thickness = strength. Hover any point for exact values.
@@ -75,15 +79,19 @@ function show(){
   document.getElementById('thrval').textContent = thr.toFixed(2);
   const selA = document.getElementById('pairA'), selB = document.getElementById('pairB');
   if (selA.options.length !== t.length) { selA.innerHTML = selB.innerHTML = t.map(x=>'<option>'+x+'</option>').join(''); selB.selectedIndex = Math.min(1, t.length-1); }
- const models = MODEL_NAMES.map((mn,k)=>({name:mn, key:Object.keys(setData).filter(x=>!x.startsWith('__'))[k], d:setData[Object.keys(setData).filter(x=>!x.startsWith('__'))[k]]}));
+ const mcs = Object.keys(setData).filter(x=>!x.startsWith('__')).map(mm=>setData[mm].centrality_self_excluded);
+  const globalLo = Math.min(...mcs.flat()), globalHi = Math.max(...mcs.flat());
+  const models = MODEL_NAMES.map((mn,k)=>({name:mn, key:Object.keys(setData).filter(x=>!x.startsWith('__'))[k], d:setData[Object.keys(setData).filter(x=>!x.startsWith('__'))[k]]}));
  document.getElementById('hdrs').innerHTML = models.map(mo =>
    `<div>${mo.name}<br><small>${t.length} terms · ${mo.d.dim}d model · PCA shows ${((mo.d.pca?.retained_variance ?? mo.d.evr ?? 0)*100).toFixed(0)}% variance</small></div>`).join('');
  models.forEach((mo, k) => {
    const d = mo.d, x=d.coordinates.PC1, y=d.coordinates.PC2, z=d.coordinates.PC3, mc=d.centrality_self_excluded;
-   const lo = Math.min(...mc), hi = Math.max(...mc);
-   const traces = [
-     {type:'mesh3d',x,y,z,intensity:mc,colorscale:thermalScale,cmin:lo,cmax:hi,
-      alphahull:-1,opacity:0.35,flatshading:false,hoverinfo:'skip',showscale:false},
+   const shared = document.getElementById('sharedscale').checked;
+   const lo = shared ? globalLo : Math.min(...mc), hi = shared ? globalHi : Math.max(...mc);
+   const showMesh = document.getElementById('showmesh').checked;
+  const traces = [
+     ...(showMesh ? [{type:'mesh3d',x,y,z,intensity:mc,colorscale:thermalScale,cmin:lo,cmax:hi,
+      alphahull:-1,opacity:0.35,flatshading:false,hoverinfo:'skip',showscale:false}] : []),
      {type:'scatter3d',x,y,z,mode:'markers+text',text:t,textposition:'top center',
       marker:{size:7,color:mc,colorscale:thermalScale,cmin:lo,cmax:hi,
         showscale:true,colorbar:{title:{text:'Relative color scale<br>within this panel<br>(self-excluded<br>mean cosine)',side:'bottom',font:{size:10}},tickfont:{color:'#ccc',size:9},thickness:11,len:0.55,outlinecolor:'#666',x:1.02-k*0.015}},
