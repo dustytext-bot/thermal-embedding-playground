@@ -77,7 +77,7 @@ function show(){
   if (selA.options.length !== t.length) { selA.innerHTML = selB.innerHTML = t.map(x=>'<option>'+x+'</option>').join(''); selB.selectedIndex = Math.min(1, t.length-1); }
  const models = MODEL_NAMES.map((mn,k)=>({name:mn, key:Object.keys(setData).filter(x=>!x.startsWith('__'))[k], d:setData[Object.keys(setData).filter(x=>!x.startsWith('__'))[k]]}));
  document.getElementById('hdrs').innerHTML = models.map(mo =>
-   `<div>${mo.name}<br><small>${t.length} terms · ${mo.d.dim}d model · PCA shows ${(mo.d.evr*100).toFixed(0)}% variance</small></div>`).join('');
+   `<div>${mo.name}<br><small>${t.length} terms · ${mo.d.dim}d model · PCA shows ${((mo.d.pca?.retained_variance ?? mo.d.evr ?? 0)*100).toFixed(0)}% variance</small></div>`).join('');
  models.forEach((mo, k) => {
    const d = mo.d, x=d.coordinates.PC1, y=d.coordinates.PC2, z=d.coordinates.PC3, mc=d.centrality_self_excluded;
    const lo = Math.min(...mc), hi = Math.max(...mc);
