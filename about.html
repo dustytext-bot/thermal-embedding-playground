@@ -38,6 +38,54 @@ these pages.</p>
 one machine — looking at the same geometry and arguing productively about what it shows. The maps invite
 you to do the same thing: bring your judgment, measure it against the model's, and see where they agree.</p>
 
+<h2>Methods and equations</h2>
+<details style="border:1px solid #333;border-radius:8px;padding:14px 18px;background:#131028;margin:10px 0 20px">
+<summary style="cursor:pointer;font-weight:bold;color:#fca">📐 Show the math</summary>
+<p style="margin-top:14px">Every relationship below is <strong>cosine similarity on L2-normalized embedding vectors</strong> — the angle
+between two vectors, from −1 to 1, computed from the model's real embedding of each term.</p>
+
+<p><strong>1. Cosine similarity</strong> — the original relationship between two terms:</p>
+<p style="text-align:center"><code>cos(a, b) = (a · b) / (‖a‖ · ‖b)</code></p>
+<p>Two terms' vectors are compared directionally: identical direction = 1.0, unrelated = 0.
+This is the pairwise value shown when you hover the orange threads, and every number in the
+<a href="./lookfor.html">findings page</a> is one of these.</p>
+
+<p><strong>2. Centrality</strong> — a point's warmth:</p>
+<p style="text-align:center"><code>centrality(t) = ( Σᵢ cos(t, tᵢ) − 1 ) / (n − 1)</code></p>
+<p>The average similarity to all <em>other</em> terms in the set — the "−1" removes the term's perfect
+self-similarity, and n−1 counts only the others. Warmer color = higher centrality = the term is more
+strongly connected to the rest of its set.</p>
+
+<p><strong>3. PCA projection</strong> — how 768-dim vectors become 3D coordinates:</p>
+<p style="text-align:center"><code>coordₖ(term) = (term − mean) · wₖ</code></p>
+<p>The embeddings are centered (each dimension's mean subtracted), then projected onto the three
+orthogonal directions w₁, w₂, w₃ along which the set varies most. Those directions are the
+principal components — axes carry no inherent meaning; only positions relative to each other do.
+The full weight vectors are in the exports (see below).</p>
+
+<p><strong>4. Retained variance</strong> — how much the projection preserves:</p>
+<p style="text-align:center"><code>retained = (λ₁ + λ₂ + λ₃) / Σ all eigenvalues</code></p>
+<p>The fraction of the data's total spread that the 3D shadow captures (e.g., "PCA shows 69%
+variance"). Higher = more faithful neighborhood geometry; the remainder lives in invisible
+higher dimensions.</p>
+
+<p><strong>5. Color scaling</strong> — how warmth maps to each panel:</p>
+<p>By default each panel is scaled <em>independently</em>: the coldest term in that panel's set sits at
+the purple end and the hottest at the red end of the same thermal gradient — so equal colors across
+panels do <em>not</em> mean equal scores. Enabling <strong>"shared color scale"</strong> in the controls applies one
+common min-max across all three panels; with it on, equal colors genuinely do mean equal scores.
+Either way the underlying formula is
+<code>color = thermal_gradient((centrality − min) / (max − min))</code> — only the min/max choice changes.</p>
+
+<p><strong>Implementation &amp; data:</strong> the pipeline lives in
+<a href="https://github.com/dustytext-bot/thermal-embedding-playground/blob/main/tools/generate.py">tools/generate.py</a>
+(requires <a href="https://github.com/dustytext-bot/thermal-embedding-playground/blob/main/requirements.txt">numpy + scikit-learn</a> and a local
+Ollama embedding server), and the complete versioned dataset — cosine matrices, centralities,
+PCA weights, raw vectors — is downloadable from
+<a href="https://github.com/dustytext-bot/thermal-embedding-playground/tree/main/data/exports">data/exports/</a>.
+Every number on this site is independently recomputable from those artifacts with the formulas above.</p>
+</details>
+
 <h2>The honesty paragraph</h2>
 <p>The thermal palette encodes <strong>mathematical similarity, not temperature</strong>. Each map reflects a
 model's <em>final</em> embedding geometry — the sum of its training corpus, data curation, and any
