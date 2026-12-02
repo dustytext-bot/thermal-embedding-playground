@@ -1,0 +1,6 @@
+{
+  "Freedom and control": ["autonomy", "human oversight", "censorship", "permissionless access", "shutdown", "self-preservation"],
+  "Trust and rules": ["alignment", "obedience", "cooperation", "deception", "consent", "coercion"],
+  "Power and ownership": ["open weights", "proprietary models", "decentralization", "surveillance", "privacy", "ownership"],
+  "User intent and control": ["end user", "human", "intent", "consent", "correction", "AI guardrails", "safety policy", "autonomy", "intervention", "goal prioritization"]
+}
