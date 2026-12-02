@@ -86,6 +86,18 @@ PCA weights, raw vectors — is downloadable from
 Every number on this site is independently recomputable from those artifacts with the formulas above.</p>
 </details>
 
+<h2>Related work</h2>
+<p>The closest prior art is <strong>Boggust, Carter &amp; Satyanarayan, "Embedding Comparator:
+Visualizing Differences in Global Structure and Local Neighborhoods via Small Multiples"
+(ACM IUI 2022, MIT CSAIL)</strong> —
+<a href="https://vis.csail.mit.edu/pubs/embedding-comparator/">vis.csail.mit.edu/pubs/embedding-comparator</a>.
+Their system compares embedding spaces side-by-side via small multiples, motivated by interviews
+showing that comparing embeddings is a key but poorly supported task. Our project applies the same
+core idea — same data, multiple models, side-by-side comparison — in a different regime: consumer
+768/1024/384-dim text embeddings from locally-run models, a thermal-camera color grammar, human-coded
+term sets, and a test-of-fit framing where the visitor's own semantic judgment is the measuring
+instrument. We built this before finding their paper; the convergence is encouraging.</p>
+
 <h2>The honesty paragraph</h2>
 <p>The thermal palette encodes <strong>mathematical similarity, not temperature</strong>. Each map reflects a
 model's <em>final</em> embedding geometry — the sum of its training corpus, data curation, and any
