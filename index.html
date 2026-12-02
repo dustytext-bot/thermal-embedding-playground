@@ -66,7 +66,7 @@ const dark={backgroundcolor:'rgba(15,10,35,1)',gridcolor:'rgba(120,120,200,0.25)
 
 function show(){
  const setName = document.getElementById('setpick').value;
- const setData = DATA[setName];
+ const setData = (DATA.sets||DATA)[setName];
  const terms = Object.keys(setData); // keys are model names now; need terms separately
  // terms come from nomic panel link indices; store per-model objects {dim,evr,xyz,mean_cos,colors,links}
  // recover terms: they are identical across models; take from DATA.__terms__
@@ -101,7 +101,7 @@ function show(){
 
 function pairOut(){
   const setName = document.getElementById('setpick').value;
-  const data = DATA[setName];
+  const data = (DATA.sets||DATA)[setName];
   const t = data.__terms__;
   const a = t.indexOf(document.getElementById('pairA').value);
   const b = t.indexOf(document.getElementById('pairB').value);
