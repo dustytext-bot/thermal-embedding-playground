@@ -108,7 +108,7 @@ function show(){
        hovertemplate:t[L.i]+' ↔ '+t[L.j]+': '+L.c.toFixed(3)+'<extra>'+mo.name+'</extra>',showlegend:false});});
    Plotly.newPlot('m'+k, traces, {
      scene:{xaxis:Object.assign({title:'PC1'},dark),yaxis:Object.assign({title:'PC2'},dark),zaxis:Object.assign({title:'PC3'},dark),bgcolor:'rgba(10,8,25,1)'},
-     paper_bgcolor:'#0a0819',font:{color:'#eee'},height:520,margin:(window.innerWidth<=820?{l:10,r:35,t:40,b:20}:{l:0,r:0,t:40,b:0})},{responsive:true});
+     paper_bgcolor:'#0a0819',font:{color:'#eee'},height:520,margin:(window.innerWidth<=820?{l:30,r:70,t:40,b:20}:{l:0,r:0,t:40,b:0})},{responsive:true});
  });
 }
 
