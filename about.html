@@ -78,11 +78,11 @@ Either way the underlying formula is
 <code>color = thermal_gradient((centrality − min) / (max − min))</code> — only the min/max choice changes.</p>
 
 <p><strong>Implementation &amp; data:</strong> the pipeline lives in
-<a href="https://github.com/dustytext-bot/thermal-embedding-playground/blob/main/tools/generate.py">tools/generate.py</a>
-(requires <a href="https://github.com/dustytext-bot/thermal-embedding-playground/blob/main/requirements.txt">numpy + scikit-learn</a> and a local
+<a href="https://github.com/snarflakes/thermal-embedding-playground/blob/main/tools/generate.py">tools/generate.py</a>
+(requires <a href="https://github.com/snarflakes/thermal-embedding-playground/blob/main/requirements.txt">numpy + scikit-learn</a> and a local
 Ollama embedding server), and the complete versioned dataset — cosine matrices, centralities,
 PCA weights, raw vectors — is downloadable from
-<a href="https://github.com/dustytext-bot/thermal-embedding-playground/tree/main/data/exports">data/exports/</a>.
+<a href="https://github.com/snarflakes/thermal-embedding-playground/tree/main/data/exports">data/exports/</a>.
 Every number on this site is independently recomputable from those artifacts with the formulas above.</p>
 </details>
 
